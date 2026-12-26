@@ -1,0 +1,14 @@
+build: npm run build
+start: node server/index.js
+port: 3000
+health: /healthz
+migrate: npm run migrate
+scenario:
+  - name: book a table
+    request:
+      method: POST
+      path: /api/bookings
+      json: { id: demo-1, day: "2035-01-05", time: "19:00", table: 4, guests: 2, name: Ada Lovelace, email: ada@example.com }
+    retry_on_timeout: true
+  - name: view the booking
+    request: { method: GET, path: /api/bookings/demo-1 }
